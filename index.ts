@@ -2,7 +2,7 @@ import { fetchProductCatalog, fetchProductReviews, fetchSalesReport } from "./sr
 import { NetworkError, DataError } from "./src/errors";
 import { retryAttempt } from "./src/attemptRetries";
 
-const runDashboard = (): void => {
+const runDisplay = (): void => {
   console.log("Loading e-commerce dashboard...\n");
 
   // 1. Fetch Product Catalog (up to 3 retries, 500ms delay)
@@ -74,5 +74,5 @@ const runDashboard = (): void => {
     });
 };
 
-runDashboard();
+runDisplay();
 
