@@ -29,7 +29,9 @@ export const fetchProductCatalog = (): Promise<Product[]> => {
           { id: 2, name: "Logitech A20 X Wireless Headphones", price: 200 },
         ]);
       } else if (chance < 0.9) {
-        reject(new NetworkError("NetworkError: Failed to fetch product catalog."));
+        reject(
+          new NetworkError("NetworkError: Failed to fetch product catalog."),
+        );
       } else {
         reject(new DataError("DataError: Product catalog data is incomplete."));
       }
@@ -58,11 +60,15 @@ export const fetchProductReviews = (productId: number): Promise<Review[]> => {
         ]);
       } else if (chance < 0.9) {
         reject(
-          new NetworkError(`NetworkError: Failed to fetch reviews for product ID ${productId}.`)
+          new NetworkError(
+            `NetworkError: Failed to fetch reviews for product ID ${productId}.`,
+          ),
         );
       } else {
         reject(
-          new DataError(`DataError: Missing review fields for product ID ${productId}.`)
+          new DataError(
+            `DataError: Missing review fields for product ID ${productId}.`,
+          ),
         );
       }
     }, 1500);
@@ -82,7 +88,9 @@ export const fetchSalesReport = (): Promise<SalesReport> => {
       } else if (chance < 0.9) {
         reject(new NetworkError("NetworkError: Failed to fetch sales report."));
       } else {
-        reject(new DataError("DataError: Missing completed data in sales report."));
+        reject(
+          new DataError("DataError: Missing completed data in sales report."),
+        );
       }
     }, 1000);
   });
