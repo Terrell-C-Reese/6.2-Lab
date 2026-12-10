@@ -37,17 +37,46 @@ export const fetchProductCatalog = (): Promise<{ id: number; name: string; price
 export const fetchProductReviews = (): Promise<{ productId: number; review: string }[]> => {
     return new Promise((resolve, reject) => {
     setTimeout(() => {
+        if (Math.random() < 0.8) {
+        resolve([
+          {
+            productId,
+            reviewer: "Alex",
+            rating: 5,
+            comment: "Works great and arrived fast!",
+          },
+          {
+            productId,
+            reviewer: "Jordan",
+            rating: 4,
+            comment: "Solid quality for the price.",
+          },
+        ]);
+      } else {
+        reject(
+          new NetworkError(`NetworkError: Failed to fetch reviews for product ID ${productId}.`)
+        );
+      }
+    }, 1500);
+  });
+};
 
-
-
-
-
-
-
-
-
-
-
-
-
+export const fetchSalesReport = (): Promise<SalesReport> => {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const chance = Math.random();
+      if (chance < 0.8) {
+        resolve({
+          totalSales: 54000,
+          unitsSold: 120,
+          averagePrice: 450,
+        });
+      } else if (chance < 0.9) {
+        reject(new NetworkError("NetworkError: Failed to fetch sales report."));
+      } else {
+        reject(new DataError("DataError: Missing totalSales field in sales report."));
+      }
+    }, 1000);
+  });
+};
 
