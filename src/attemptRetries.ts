@@ -8,7 +8,8 @@ export const retryAttempt = <Data>(
       return Promise.reject(error);
     }
 
-    console.warn(`Attempt failed (${error.message}). Retrying in ${delay}ms... (${retries} retries left)`);
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    console.warn(`Attempt failed (${errorMessage}). Retrying in ${delay}ms... (${retries} retries left)`);
 
     return new Promise<Data>((resolve) => {
       setTimeout(() => {

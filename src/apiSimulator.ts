@@ -19,25 +19,29 @@ export interface SalesReport {
   averagePrice: number;
 }
 
-export const fetchProductCatalog = (): Promise<{ id: number; name: string; price: number }[]> => {
-    return new Promise((resolve, reject) => {
+export const fetchProductCatalog = (): Promise<Product[]> => {
+  return new Promise((resolve, reject) => {
     setTimeout(() => {
-        if (Math.random() < 0.8) {
+      const chance = Math.random();
+      if (chance < 0.8) {
         resolve([
-            { id: 1, name: "Laptop", price: 1200 },
-            { id: 2, name: "Headphones", price: 200 },
+          { id: 1, name: "Playstation 5 w/ charging base", price: 1200 },
+          { id: 2, name: "Logitech A20 X Wireless Headphones", price: 200 },
         ]);
-        } else {
-        reject("Failed to fetch product catalog");
-        }
+      } else if (chance < 0.9) {
+        reject(new NetworkError("NetworkError: Failed to fetch product catalog."));
+      } else {
+        reject(new DataError("DataError: Product catalog data is incomplete."));
+      }
     }, 1000);
-    });
+  });
 };
 
-export const fetchProductReviews = (): Promise<{ productId: number; review: string }[]> => {
-    return new Promise((resolve, reject) => {
+export const fetchProductReviews = (productId: number): Promise<Review[]> => {
+  return new Promise((resolve, reject) => {
     setTimeout(() => {
-        if (Math.random() < 0.8) {
+      const chance = Math.random();
+      if (chance < 0.8) {
         resolve([
           {
             productId,
@@ -52,9 +56,13 @@ export const fetchProductReviews = (): Promise<{ productId: number; review: stri
             comment: "Solid quality for the price.",
           },
         ]);
-      } else {
+      } else if (chance < 0.9) {
         reject(
           new NetworkError(`NetworkError: Failed to fetch reviews for product ID ${productId}.`)
+        );
+      } else {
+        reject(
+          new DataError(`DataError: Missing review fields for product ID ${productId}.`)
         );
       }
     }, 1500);
@@ -79,4 +87,3 @@ export const fetchSalesReport = (): Promise<SalesReport> => {
     }, 1000);
   });
 };
-
