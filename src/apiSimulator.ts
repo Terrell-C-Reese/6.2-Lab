@@ -41,13 +41,13 @@ export const fetchProductReviews = (): Promise<{ productId: number; review: stri
         resolve([
           {
             productId,
-            reviewer: "Alex",
+            reviewer: "Ash Ketchum",
             rating: 5,
             comment: "Works great and arrived fast!",
           },
           {
             productId,
-            reviewer: "Jordan",
+            reviewer: "Gary Oak",
             rating: 4,
             comment: "Solid quality for the price.",
           },
@@ -74,7 +74,7 @@ export const fetchSalesReport = (): Promise<SalesReport> => {
       } else if (chance < 0.9) {
         reject(new NetworkError("NetworkError: Failed to fetch sales report."));
       } else {
-        reject(new DataError("DataError: Missing totalSales field in sales report."));
+        reject(new DataError("DataError: Missing completed data in sales report."));
       }
     }, 1000);
   });
